@@ -1,0 +1,15 @@
+name: hospital-chart
+version: 0.1.0
+description: A Helm chart for deploying the hospital backend application
+type: application
+keywords:
+  - hospital
+  - backend
+  - helm
+  - chart
+maintainers:
+  - name: Your Name
+    email: your.email@example.com
+sources:
+  - https://github.com/your-repo/hospital-backend
+dependencies: []

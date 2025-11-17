@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hospital-backend
+  labels:
+    app: hospital-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: hospital-backend
+  template:
+    metadata:
+      labels:
+        app: hospital-backend
+    spec:
+      containers:
+      - name: hospital-backend
+        image: your-docker-repo/hospital-backend:latest
+        ports:
+        - containerPort: 8081
+        env:
+        - name: JAVA_OPTS
+          value: ""
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1"
+      imagePullSecrets:
+      - name: your-image-pull-secret
